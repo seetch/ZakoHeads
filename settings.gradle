@@ -1,11 +1,15 @@
 pluginManagement {
+    plugins {
+        id 'net.fabricmc.fabric-loom' version '1.19.7'
+        id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
+    }
     repositories {
         maven { url = 'https://maven.fabricmc.net/' }
         gradlePluginPortal()
     }
 }
 rootProject.name = 'ZakoHeads'
-def supported = ['1.16.5', '1.20.1', '1.21.4', '1.21.8', '1.21.11', '26.1', '26.2', '26.3']
+def supported = ['1.16.5', '1.20.1', '1.21.4', '1.21.8', '1.21.11', '26.1', '26.2', '26.3', '26.4']
 def selected = providers.gradleProperty('mc').map { it.split(',').toList() }.getOrElse(supported)
 selected.each { mc ->
     if (!supported.contains(mc)) throw new GradleException("Unsupported Minecraft version: ${mc}. Available: ${supported.join(', ')}")
